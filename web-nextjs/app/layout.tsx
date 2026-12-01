@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Roboto, Inter } from "next/font/google";
 import "./globals.css";
+import Footer from "./layouts/Footer";
+import Header from "./layouts/Header";
 
 const roboto = Roboto({
   variable: "--font-roboto-sans",
@@ -23,7 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${roboto.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        <main className="flex-1 flex flex-col items-center justify-center gap-4 p-4">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

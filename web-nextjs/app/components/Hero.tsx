@@ -14,7 +14,7 @@ export default async function Hero() {
       <div>
         <BlocksRenderer content={descriptionContent}></BlocksRenderer>
       </div>
-      <Image src={image} alt={title} width={500} height={500} />
+      {image ? <Image src={image} alt={title} width={500} height={500} /> : null}
     </>
   );
 }

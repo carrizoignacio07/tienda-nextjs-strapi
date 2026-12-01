@@ -1,6 +1,4 @@
-import { query } from "./strapi";
-
-const { STRAPI_URL } = process.env;
+import { query, strapiMedia } from "./strapi";
 
 export function getCategories() {
   return query(
@@ -11,10 +9,10 @@ export function getCategories() {
         name: string;
         slug: string;
         description: string;
-        image: { url: string };
+        image: { url: string | null } | null;
       }) => {
         const { name, slug, description, image: rawImage } = category;
-        const image = `${STRAPI_URL}/${rawImage.url}`;
+        const image = strapiMedia(rawImage?.url);
         return { name, slug, description, image };
       },
     );
