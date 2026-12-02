@@ -9,12 +9,12 @@ export default async function Hero() {
   const { title, description, image } = await getHomeInfo();
   const descriptionContent = description as BlocksContent;
   return (
-    <>
-      <h1>{title}</h1>
-      <div>
-        <BlocksRenderer content={descriptionContent}></BlocksRenderer>
-      </div>
-      {image ? <Image src={image} alt={title} width={500} height={500} /> : null}
-    </>
+    <section className="px-5 min-w-2/3 max-w-5xl flex flex-row items-start justify-between gap-x-16">
+      <h1 className="text-4xl font-bold">{title}</h1>
+      <BlocksRenderer content={descriptionContent}></BlocksRenderer>
+      {image ? (
+        <Image src={image} alt={title} width={500} height={500} />
+      ) : null}
+    </section>
   );
 }
