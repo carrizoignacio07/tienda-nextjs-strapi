@@ -1,4 +1,5 @@
 {
+  "kind": "collectionType",
   "collectionName": "product_categories",
   "info": {
     "singularName": "product-category",
@@ -21,6 +22,7 @@
           "localized": true
         }
       },
+      "minLength": 5,
       "required": true
     },
     "slug": {
@@ -55,6 +57,5 @@
         "images"
       ]
     }
-  },
-  "kind": "collectionType"
+  }
 }
