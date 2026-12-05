@@ -5,7 +5,7 @@ export function getProducts(id: string) {
     `products?filters[product_categories][slug][$contains]=${id}`,
   ).then((res) => {
     const { data, meta } = res;
-    const products = data.map(
+    const products = data?.map(
       (product: {
         name: string;
         slug: string;
@@ -18,6 +18,6 @@ export function getProducts(id: string) {
         return { name, slug, description, image, price };
       },
     );
-    return { products, pagination: meta.pagination };
+    return { products, pagination: meta?.pagination };
   });
 }

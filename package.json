@@ -1,0 +1,26 @@
+{
+  "name": "tienda-nextjs-strapi",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/carrizoignacio07/tienda-nextjs-strapi#readme",
+  "bugs": {
+    "url": "https://github.com/carrizoignacio07/tienda-nextjs-strapi/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carrizoignacio07/tienda-nextjs-strapi.git"
+  },
+  "license": "ISC",
+  "author": "JuaniDev",
+  "type": "module",
+  "main": "index.js",
+  "workspaces": [
+    "backend-strapi",
+    "web-nextjs"
+  ],
+  "scripts": {
+    "back": "npm run dev --workspace=backend-strapi",
+    "front": "npm run dev --workspace=web-nextjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
