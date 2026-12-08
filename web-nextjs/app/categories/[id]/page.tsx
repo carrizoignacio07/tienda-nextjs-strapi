@@ -1,6 +1,7 @@
 import { getProducts } from "@/app/lib/get-products";
 import { Product } from "@/types";
 import ProductCard from "@/app/components/ProductCard";
+import Link from "next/dist/client/link";
 
 type Props = {
   searchParams: {
@@ -28,7 +29,9 @@ export default async function Products({ params, searchParams }: Props) {
       <h1 className="m-5 text-center text-3xl font-bold">My title</h1>
       <section className="px-4 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
         {products?.map((product: Product) => (
-          <ProductCard key={product.slug} {...product} />
+          <Link href={`/products/${product.slug}`} key={product.slug}>
+            <ProductCard {...product} />
+          </Link>
         ))}
       </section>
     </>
