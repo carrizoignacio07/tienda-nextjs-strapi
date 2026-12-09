@@ -1,15 +1,14 @@
 import { Product } from "@/types";
 import { query, strapiMedia } from "./strapi";
 
-type GetProductsParams = {
-  id: string;
+type Params = {
   page?: string | string[];
   sort?: string | string[];
   pageSize?: number;
 };
 
-export function getProducts({ id, page, sort, pageSize }: GetProductsParams) {
-  let url = `products?filters[product_category][slug][$contains]=${id}&populate=images`;
+export function getAllProducts({ page, sort, pageSize }: Params) {
+  let url = `products?filters&populate=images`;
 
   if (page) url += `&pagination[page]=${page}`;
   if (pageSize) url += `&pagination[pageSize]=${pageSize}`;

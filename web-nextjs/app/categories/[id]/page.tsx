@@ -1,4 +1,4 @@
-import { getProducts } from "@/app/lib/get-products";
+import { getCategoryProducts } from "@/app/lib/get-category-products";
 import { Product } from "@/types";
 import ProductCard from "@/app/components/ProductCard";
 import Link from "next/dist/client/link";
@@ -17,7 +17,7 @@ const PAGE_SIZE = 5;
 export default async function Products({ params, searchParams }: Props) {
   const { id } = await params;
   const { page, sortBy } = await searchParams;
-  const { pagination, products } = await getProducts({
+  const { pagination, products } = await getCategoryProducts({
     id,
     page,
     sort: sortBy,
