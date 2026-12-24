@@ -2,6 +2,7 @@ import { getCategoryProducts } from "@/app/lib/get-category-products";
 import { Product } from "@/types";
 import ProductCard from "@/app/components/ProductCard";
 import Link from "next/dist/client/link";
+import { Pagination } from "@/app/components/Pagination";
 
 type Props = {
   searchParams: {
@@ -12,7 +13,7 @@ type Props = {
   };
 };
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 1;
 
 export default async function Products({ params, searchParams }: Props) {
   const { id } = await params;
@@ -23,7 +24,8 @@ export default async function Products({ params, searchParams }: Props) {
     sort: sortBy,
     pageSize: PAGE_SIZE,
   });
-
+  console.log(pagination);
+  const props = { id, ...pagination };
   return (
     <>
       <h1 className="m-5 text-center text-3xl font-bold">My title</h1>
@@ -34,6 +36,7 @@ export default async function Products({ params, searchParams }: Props) {
           </Link>
         ))}
       </section>
+      <Pagination {...props}></Pagination>
     </>
   );
 }

@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  i18n: {
+    locales: ["en", "es"],
+    defaultLocale: "es",
+    localeDetection: true,
+  },
 };
 
 export default nextConfig;
