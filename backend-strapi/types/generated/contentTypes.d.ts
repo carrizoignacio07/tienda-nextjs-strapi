@@ -605,7 +605,6 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
-    products: Schema.Attribute.Relation<'oneToMany', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID;
     updatedAt: Schema.Attribute.DateTime;
@@ -747,6 +746,7 @@ export interface ApiProductCategoryProductCategory
       Schema.Attribute.SetMinMaxLength<{
         minLength: 5;
       }>;
+    products: Schema.Attribute.Relation<'oneToMany', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'name'> &
       Schema.Attribute.Required &
@@ -827,7 +827,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       }>;
     product_category: Schema.Attribute.Relation<
       'manyToOne',
-      'api::category.category'
+      'api::product-category.product-category'
     >;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'name'> &

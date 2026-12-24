@@ -56,7 +56,7 @@
     "product_category": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::category.category",
+      "target": "api::product-category.product-category",
       "inversedBy": "products"
     },
     "description": {
