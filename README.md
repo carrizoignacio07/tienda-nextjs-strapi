@@ -1,101 +1,81 @@
-# Tienda Next.js + Strapi
+# Online Store — Next.js and Strapi
 
-Proyecto de tienda online con un frontend en **Next.js** y un CMS/API en **Strapi**. Está organizado como un monorepo con npm workspaces.
+An e-commerce project with a **Next.js** frontend and a **Strapi** CMS/API, organized as an npm workspaces monorepo.
 
-> ⚠️ Proyecto en desarrollo: la home y la integración con Strapi ya funcionan; las páginas de listado y detalle de productos están en progreso.
+> **Development status:** The homepage and Strapi integration are working. Product listing and product detail pages are still in progress.
 
-## Tecnologías
+## Technologies
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
-- **Backend:** Strapi 5, SQLite (por defecto)
-- **Contenido:** categorías, productos, home, autores y artículos
+- **Backend:** Strapi 5, SQLite by default
+- **Content types:** Categories, products, homepage, authors, and articles
 
-## Estructura
+## Project structure
 
-```
+```text
 .
-├── backend-strapi/   # API y panel de administración (Strapi)
-├── web-nextjs/       # Tienda (Next.js)
-└── package.json      # Scripts del monorepo
+├── backend-strapi/   # Strapi API and admin panel
+├── web-nextjs/       # Next.js storefront
+└── package.json      # Monorepo scripts
 ```
 
-### Frontend (`web-nextjs`)
+## Requirements
 
-- `app/page.tsx`: home con hero y categorías
-- `app/products/`: listado y detalle de productos (en progreso)
-- `app/lib/`: funciones que consultan la API de Strapi
-- `app/components/`: componentes reutilizables (`Hero`, `Categories`, `ProductCard`)
-- `types/`: tipos de TypeScript
-
-### Backend (`backend-strapi`)
-
-- `src/api/`: content types (`product`, `product-category`, `home`, `category`, `article`, `author`, `about`, `global`)
-- `config/`: configuración de servidor, base de datos, middlewares y plugins
-- `scripts/seed.js`: datos de ejemplo
-
-## Requisitos
-
-- Node.js 22 o superior (según `backend-strapi/package.json`)
+- Node.js 22 or later
 - npm
 
-## Instalación
+## Installation
 
-Desde la raíz del proyecto:
+From the repository root:
 
 ```bash
 npm install
 ```
 
-## Variables de entorno
+## Environment variables
 
-### `backend-strapi/.env`
+Create `backend-strapi/.env` and configure the Strapi server and secrets:
 
 ```env
 HOST=0.0.0.0
 PORT=1337
-
 APP_KEYS=...
 API_TOKEN_SALT=...
 ADMIN_JWT_SECRET=...
 JWT_SECRET=...
 TRANSFER_TOKEN_SALT=...
 ENCRYPTION_KEY=...
-
-# Base de datos (SQLite por defecto)
 DATABASE_CLIENT=sqlite
 DATABASE_FILENAME=.tmp/data.db
 ```
 
-### `web-nextjs/.env`
+Create `web-nextjs/.env`:
 
 ```env
 STRAPI_URL=http://localhost:1337
-STRAPI_TOKEN=<token de API de Strapi>
+STRAPI_TOKEN=<your Strapi API token>
 ```
 
-## Cómo ejecutar
+## Run locally
 
-En dos terminales, desde la raíz:
+Start the backend and frontend in separate terminals from the repository root:
 
 ```bash
-# Backend (Strapi)
 npm run back
-
-# Frontend (Next.js)
 npm run front
 ```
 
-- Frontend: http://localhost:3000
-- Strapi (API y admin): http://localhost:1337
-- Panel de administración: http://localhost:1337/admin
+- Storefront: http://localhost:3000
+- Strapi API and admin: http://localhost:1337
+- Admin panel: http://localhost:1337/admin
 
-La primera vez que se inicia Strapi hay que crear un usuario administrador y generar un **API token** con permisos de lectura sobre los content types que consume el frontend.
+On first launch, create a Strapi administrator account and generate an API token with read permissions for the content types consumed by the frontend.
 
-## Scripts disponibles
+## Available scripts
 
-| Comando         | Descripción                                  |
-| --------------- | -------------------------------------------- |
-| `npm run back`  | Inicia Strapi en modo desarrollo             |
-| `npm run front` | Inicia Next.js en modo desarrollo            |
+| Command | Description |
+|---|---|
+| `npm run back` | Start Strapi in development mode |
+| `npm run front` | Start Next.js in development mode |
 
-Dentro de `web-nextjs` también están disponibles `npm run build`, `npm run start` y `npm run lint`.
+The `web-nextjs` workspace also provides `npm run build`, `npm run start`, and `npm run lint`.
